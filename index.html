@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>유한킴벌리_반응형리뉴얼</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="lib/gsap.min.js"></script>
+    <script src="lib/ScrollTrigger.min.js"></script>
+
+    <script>
+        $(function () {
+
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.timeline({
+                scrollTrigger: {
+                    trigger: '.main_visual',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 1,
+                    pin: true,
+                }
+            })
+                .to('.main_visual .inner .text_wrap', {
+                    opacity: 1,
+                    ease: 'none',
+                    duration: 10
+                }, 5)
+                .to('.main_visual picture img', {
+                    scale: 0.4,
+                    opacity: 0.3,
+                    ease: 'none',
+                    duration: 10
+                }, 5);
+
+            gsap.utils.toArray('.img_box').forEach(function (img_box) {
+                gsap.timeline({
+                    scrollTrigger: {
+                        trigger: img_box,
+                        start: '50% 100%',
+                        toggleClass: 'active',
+                        scrub: 1,
+                    }
+                })
+            });
+
+            AOS.init({
+                duration: 1000,
+                once: false,
+            });
+
+            const header = document.querySelector('.header');
+            const menuToggle = document.querySelector('.menu-toggle');
+            let preScrollBar = 0;
+
+            menuToggle.addEventListener('click', () => {
+                const isOpen = header.classList.toggle('open');
+                menuToggle.setAttribute('aria-expanded', isOpen);
+            });
+
+            window.addEventListener('scroll', () => {
+                let scrollBar = window.scrollY;
+
+                if (scrollBar > preScrollBar && scrollBar > 120 && !header.classList.contains('open')) {
+                    header.classList.add('active');
+                } else {
+                    header.classList.remove('active');
+                }
+
+                preScrollBar = scrollBar;
+            });
+
+            window.addEventListener('load', () => {
+                AOS.refresh();
+                ScrollTrigger.refresh();
+            });
+
+            const brandStage = document.querySelector('.brand_stage');
+            const brandTrack = brandStage.querySelector('.brand_track');
+            const brandItems = brandTrack.querySelectorAll('li');
+            const brandName = brandStage.querySelector('.brand_name');
+            const stagePrev = brandStage.querySelector('.stage_prev');
+            const stageNext = brandStage.querySelector('.stage_next');
+            let currentIndex = 0;
+
+            gsap.to('.brand_stage .shape', {
+                x: 'random(-20, 20)',
+                y: 'random(-20, 20)',
+                duration: 2,
+                ease: 'none',
+                yoyo: true,
+                repeat: -1,
+            });
+
+            const showBrand = (index) => {
+                const item = brandItems[index];
+                currentIndex = index;
+
+                brandTrack.style.transform = `translateX(-${index * 100}%)`;
+                brandStage.style.setProperty('--brand-color', item.dataset.color);
+                brandStage.style.setProperty('--brand-bg', item.dataset.bg);
+                brandName.textContent = item.dataset.name;
+
+                gsap.fromTo(brandName, { y: '20%', opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 });
+                gsap.fromTo(item.querySelector('p'), { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, delay: 0.3 });
+
+                stagePrev.hidden = index === 0;
+                stageNext.hidden = index === brandItems.length - 1;
+            };
+
+            let brandScroll = null;
+            const mm = gsap.matchMedia();
+
+            mm.add('(min-width: 768px)', () => {
+                brandScroll = ScrollTrigger.create({
+                    trigger: brandStage,
+                    start: 'top top',
+                    end: () => '+=' + (brandItems.length - 1) * window.innerHeight * 0.35,
+                    pin: true,
+                    snap: {
+                        snapTo: 1 / (brandItems.length - 1),
+                        duration: 0.3,
+                    },
+                    onUpdate: (self) => {
+                        const index = Math.round(self.progress * (brandItems.length - 1));
+                        if (index !== currentIndex) {
+                            showBrand(index);
+                        }
+                    },
+                });
+
+                return () => {
+                    brandScroll = null;
+                };
+            });
+
+            const moveBrand = (index) => {
+                if (index < 0 || index > brandItems.length - 1) {
+                    return;
+                }
+
+                if (brandScroll) {
+                    const top = brandScroll.start + (brandScroll.end - brandScroll.start) * index / (brandItems.length - 1);
+                    window.scrollTo({ top: top, behavior: 'smooth' });
+                } else {
+                    showBrand(index);
+                }
+            };
+
+            stagePrev.addEventListener('click', () => moveBrand(currentIndex - 1));
+            stageNext.addEventListener('click', () => moveBrand(currentIndex + 1));
+
+            let touchStartX = 0;
+
+            brandStage.addEventListener('touchstart', (e) => {
+                touchStartX = e.touches[0].clientX;
+            }, { passive: true });
+
+            brandStage.addEventListener('touchend', (e) => {
+                const diff = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(diff) > 50) {
+                    moveBrand(currentIndex + (diff < 0 ? 1 : -1));
+                }
+            });
+
+            showBrand(0);
+
+            const sustainItems = document.querySelectorAll('.sustain_list li');
+            const sustainCaption = document.querySelector('.sustain_wrap .caption');
+            const sustainImage = document.querySelector('.sustain_wrap .image_box img');
+
+            sustainItems.forEach((item) => {
+                new Image().src = item.dataset.img;
+
+                const activate = () => {
+                    sustainItems.forEach((el) => el.classList.remove('active'));
+                    item.classList.add('active');
+                    sustainCaption.textContent = item.querySelector('p').textContent;
+                    sustainImage.src = item.dataset.img;
+                };
+                item.addEventListener('mouseenter', activate);
+                item.addEventListener('focusin', activate);
+                item.querySelector('a').addEventListener('click', (e) => {
+                    if (!item.classList.contains('active')) {
+                        e.preventDefault();
+                        activate();
+                    }
+                });
+            });
+
+            const topBtn = document.querySelector('.top_btn');
+
+            $(window).on('scroll', function () {
+                let scrollBar = $(this).scrollTop();
+                topBtn.classList.toggle('active', scrollBar > $('.main_visual').outerHeight());
+            });
+
+            topBtn.addEventListener('click', () => {
+                $('html, body').animate({ scrollTop: 0 }, 800);
+            });
+
+            document.querySelector('.close_banner .close_btn').addEventListener('click', () => {
+                document.querySelector('.close_banner').remove();
+            });
+
+        });
+    </script>
+</head>
+
+<body>
+    <div id="wrap">
+        <header class="header">
+            <div class="inner">
+                <h1 class="logo">
+                    <a href="#"><img src="img/logo.png" alt="유한킴벌리"></a>
+                </h1>
+                <nav class="gnb" aria-label="주 메뉴">
+                    <ul>
+                        <li class="depth-01">
+                            <a href="#">회사소개</a>
+                            <div class="depth-02">
+                                <div class="depth_inner">
+                                    <strong class="nav_logo">Company</strong>
+                                    <ul class="menu_group">
+                                        <li>
+                                            <strong>기업소개</strong>
+                                            <ul class="depth-03">
+                                                <li><a href="#">CEO인사말</a></li>
+                                                <li><a href="#">개요</a></li>
+                                                <li><a href="#">가치체계</a></li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <strong>사업소개</strong>
+                                            <ul class="depth-03">
+                                                <li><a href="#">사업분야</a></li>
+                                                <li><a href="#">사업장</a></li>
+                                                <li><a href="#">재무정보</a></li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <strong><a href="#">연혁</a></strong>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="depth-01">
+                            <a href="#">브랜드</a>
+                            <div class="depth-02">
+                                <div class="depth_inner">
+                                    <strong class="nav_logo">Brand</strong>
+                                    <ul class="depth-03 brand_list">
+                                        <li><a href="#">크리넥스</a></li>
+                                        <li><a href="#">하기스</a></li>
+                                        <li><a href="#">좋은느낌</a></li>
+                                        <li><a href="#">디펜드</a></li>
+                                        <li><a href="#">스카트</a></li>
+                                        <li><a href="#">화이트</a></li>
+                                        <li><a href="#">그린핑거</a></li>
+                                        <li><a href="#">Forest</a></li>
+                                        <li><a href="#">마이비데</a></li>
+                                        <li><a href="#">굿나이트</a></li>
+                                        <li><a href="#">뽀삐</a></li>
+                                        <li><a href="#">산업위생용품</a></li>
+                                        <li><a href="#">헬스케어</a></li>
+                                        <li><a href="#">베베그로우</a></li>
+                                    </ul>
+                                    <ul class="quick_box">
+                                        <li><a href="#">지속가능한 제품 <img src="img/right.svg" alt=""></a></li>
+                                        <li><a href="#">제조 · 제품 인증 <img src="img/right.svg" alt=""></a></li>
+                                        <li><a href="#">직영몰 <img src="img/right.svg" alt=""></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="depth-01">
+                            <a href="#">지속가능성</a>
+                            <div class="depth-02">
+                                <div class="depth_inner">
+                                    <strong class="nav_logo">Sustainability</strong>
+                                    <ul class="menu_group">
+                                        <li>
+                                            <strong>목표와 전략</strong>
+                                            <ul class="depth-03">
+                                                <li><a href="#">지속가능성목표</a></li>
+                                                <li><a href="#">윤리 · 준법경영</a></li>
+                                                <li><a href="#">선언 · 지침</a></li>
+                                                <li><a href="#">사회와의 약속</a></li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <strong>환경</strong>
+                                            <ul class="depth-03">
+                                                <li><a href="#">환경경영3.0</a></li>
+                                                <li><a href="#">제품의 환경성</a></li>
+                                                <li><a href="#">기후변화대응</a></li>
+                                                <li><a href="#">자원순환</a></li>
+                                                <li><a href="#">그린액션 얼라이언스</a></li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <strong>사회</strong>
+                                            <ul class="depth-03">
+                                                <li><a href="#">제품안전정책</a></li>
+                                                <li><a href="#">소비자중심경영</a></li>
+                                                <li><a href="#">인권</a></li>
+                                                <li><a href="#">안전보건</a></li>
+                                                <li><a href="#">공급망관리</a></li>
+                                                <li><a href="#">지역사회</a></li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <strong>사회공헌활동</strong>
+                                            <ul class="depth-03">
+                                                <li><a href="#">우리강산 푸르게 푸르게</a></li>
+                                                <li><a href="#">40주년 백서</a></li>
+                                                <li><a href="#">포용과 다양성</a></li>
+                                                <li><a href="#">기부와 나눔</a></li>
+                                                <li><a href="#">그린임팩트</a></li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                    <ul class="quick_box">
+                                        <li><a href="#">ESG Data <img src="img/right.svg" alt=""></a></li>
+                                        <li><a href="#">지속가능성 보고서 <img src="img/right.svg" alt=""></a></li>
+                                        <li><a href="#">우리강산 푸르게 푸르게 <img src="img/right.svg" alt=""></a></li>
+                                        <li><a href="#">동반성장 <img src="img/right.svg" alt=""></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="depth-01">
+                            <a href="#">뉴스</a>
+                            <div class="depth-02">
+                                <div class="depth_inner">
+                                    <strong class="nav_logo">News</strong>
+                                    <ul class="menu_group">
+                                        <li><strong><a href="#">보도자료</a></strong></li>
+                                        <li>
+                                            <strong>SNS</strong>
+                                            <ul class="depth-03 sns_list">
+                                                <li><a href="#"><img src="img/Facebook.png" alt="">facebook</a></li>
+                                                <li><a href="#"><img src="img/Instagram.png" alt="">instagram</a></li>
+                                                <li><a href="#"><img src="img/naverblog.png" alt="">blog</a></li>
+                                                <li><a href="#"><img src="img/youtube.png" alt="">youtube</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><strong><a href="#">공지사항</a></strong></li>
+                                        <li><strong><a href="#">이벤트</a></strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="depth-01">
+                            <a href="#">채용</a>
+                            <div class="depth-02">
+                                <div class="depth_inner">
+                                    <strong class="nav_logo">Recruit</strong>
+                                    <p class="recruit_text">채용 준비중입니다.</p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+                <ul class="util">
+                    <li><a href="#"><img src="img/gangsan.svg" alt="우리강산 푸르게 푸르게"></a></li>
+                    <li class="mall">
+                        <a href="#"><img src="img/mall.svg" alt="직영몰"></a>
+                        <img src="img/tooltip.svg" alt="맘큐, 달다방" class="tooltip">
+                    </li>
+                </ul>
+                <button type="button" class="menu-toggle" aria-label="전체 메뉴 열기" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main">
+            <section class="main_visual">
+                <picture>
+                    <source media="(max-width: 767px)" srcset="img/mobile_main.png">
+                    <img src="img/main_vi2.png" alt="숲에서 가족이 함께 나무를 심는 모습">
+                </picture>
+                <div class="inner">
+                    <div class="text_wrap">
+                        <p class="sub_title">Better Care for a Better World</p>
+                        <h2 data-aos="fade-up" data-aos-duration="1500">We Act Life-health-planet</h2>
+                        <p class="desc">우리는 생활-건강-지구환경을 위해 행동합니다</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-01">
+                <div class="inner">
+                    <h2 data-aos="fade-up"><strong>2030 지속 가능성 목표 달성</strong>을 위해<br> 노력하고 있습니다</h2>
+                    <ul class="goal_list" data-aos="fade-up">
+                        <li class="goal-01 img_box">
+                            <p class="goal_title"><strong>제품</strong><span class="num">95<small>%</small></span></p>
+                            <p class="desc">지속가능제품 매출 비중<br> 환경성 및 사회성 측면 반영</p>
+                        </li>
+                        <li class="goal-02 img_box">
+                            <p class="goal_title"><strong>숲</strong><span class="num">6,000<small>만그루</small></span></p>
+                            <p class="desc">‘우리강산 푸르게 푸르게’<br> 나무 심고 가꾸기</p>
+                        </li>
+                        <li class="goal-03 img_box">
+                            <p class="goal_title"><strong>사람</strong><span class="num">5,600<small>만명</small></span></p>
+                            <p class="desc">삶의 질 개선<br> 수혜자 및 참여자</p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section-02 brand-02">
+                <div class="brand_stage">
+                    <h2 data-aos="fade-up"><strong>유한킴벌리의 브랜드</strong>를 소개합니다</h2>
+                    <span class="shape shape-01"></span>
+                    <span class="shape shape-02"></span>
+                    <span class="shape shape-03"></span>
+                    <span class="shape shape-04"></span>
+                    <div class="brand_view">
+                        <strong class="brand_name" aria-live="polite">크리넥스</strong>
+                        <div class="brand_track_wrap">
+                            <ul class="brand_track">
+                                <li data-name="크리넥스" data-color="#5B2E91" data-bg="#F1EAF8">
+                                    <div class="product_box"><img src="img/main3-1.png" alt="크리넥스 수프림 소프트 화장지"></div>
+                                    <p>깨끗함의 진심</p>
+                                </li>
+                                <li data-name="하기스" data-color="#E2231A" data-bg="#FDECEA">
+                                    <div class="product_box"><img src="img/main3-2-trim.png" alt="하기스 네이처메이드 기저귀"></div>
+                                    <p>행복한 우리 아기를 위해</p>
+                                </li>
+                                <li data-name="좋은느낌" data-color="#E0607E" data-bg="#FDEEF2">
+                                    <div class="product_box"><img src="img/main3-3.png" alt="좋은느낌 생리대"></div>
+                                    <p>마음까지 편안해서</p>
+                                </li>
+                                <li data-name="디펜드" data-color="#1E5BB8" data-bg="#E8F0FB">
+                                    <div class="product_box"><img src="img/main3-4.png" alt="디펜드 안심 언더웨어"></div>
+                                    <p>No.1 어메이징케어</p>
+                                </li>
+                                <li data-name="스카트" data-color="#1597C9" data-bg="#E4F5FC">
+                                    <div class="product_box"><img src="img/main3-5.png" alt="스카트 세정 티슈"></div>
+                                    <p>스마트한 집안관리 노하우</p>
+                                </li>
+                                <li data-name="화이트" data-color="#2C8FD6" data-bg="#EAF4FC">
+                                    <div class="product_box"><img src="img/main3-6.png" alt="화이트 수퍼흡수 생리대"></div>
+                                    <p>산뜻하고 깨끗하게</p>
+                                </li>
+                                <li data-name="그린핑거" data-color="#3A9A4A" data-bg="#EAF6EC">
+                                    <div class="product_box"><img src="img/main3-7.png" alt="그린핑거 베이비 로션"></div>
+                                    <p>자연의 진심을 담아</p>
+                                </li>
+                                <li data-name="베베그로우" data-color="#B8894A" data-bg="#FAF3E8">
+                                    <div class="product_box"><img src="img/main3-8-trim.png" alt="베베그로우 젖병 세정제"></div>
+                                    <p>맞춤형 성장케어의 시작</p>
+                                </li>
+                                <li data-name="마이비데" data-color="#3F86D4" data-bg="#EAF2FC">
+                                    <div class="product_box"><img src="img/main3-10.png" alt="크리넥스 마이비데 물티슈"></div>
+                                    <p>더 깨끗한 마무리!</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button type="button" class="stage_prev wave" aria-label="이전 브랜드">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12.017 1.995c5.517 0 9.997 4.48 9.997 9.998s-4.48 9.998-9.997 9.998c-5.518 0-9.998-4.48-9.998-9.998s4.48-9.998 9.998-9.998zm0 1.5c-4.69 0-8.498 3.808-8.498 8.498s3.808 8.498 8.498 8.498 8.497-3.808 8.497-8.498-3.807-8.498-8.497-8.498zm-1.528 4.715s-1.502 1.505-3.255 3.259c-.147.147-.22.339-.22.531s.073.383.22.53c1.753 1.754 3.254 3.258 3.254 3.258.145.145.335.217.526.217.192-.001.384-.074.531-.221.292-.293.294-.766.003-1.057l-1.977-1.977h6.693c.414 0 .75-.336.75-.75s-.336-.75-.75-.75h-6.693l1.978-1.979c.29-.289.287-.762-.006-1.054-.147-.147-.339-.221-.53-.222-.19 0-.38.071-.524.215z" /></svg>
+                    </button>
+                    <button type="button" class="stage_next wave" aria-label="다음 브랜드">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12.012 1.995c-5.518 0-9.998 4.48-9.998 9.998s4.48 9.998 9.998 9.998 9.997-4.48 9.997-9.998-4.479-9.998-9.997-9.998zm0 1.5c4.69 0 8.497 3.808 8.497 8.498s-3.807 8.498-8.497 8.498-8.498-3.808-8.498-8.498 3.808-8.498 8.498-8.498zm1.528 4.715s1.502 1.505 3.255 3.259c.146.147.219.339.219.531s-.073.383-.219.53c-1.753 1.754-3.254 3.258-3.254 3.258-.145.145-.336.217-.527.217-.191-.001-.383-.074-.53-.221-.293-.293-.295-.766-.004-1.057l1.978-1.977h-6.694c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h6.694l-1.979-1.979c-.289-.289-.286-.762.006-1.054.147-.147.339-.221.531-.222.19 0 .38.071.524.215z" /></svg>
+                    </button>
+                </div>
+
+                <ul class="banner_list" data-aos="fade-up">
+                    <li class="banner-live">
+                        <a href="#"><img src="img/banner1.svg" alt="매주 화, 목 맘큐라이브 ON. 맘큐의 다양한 상품들을 실시간방송으로 만나보세요!"></a>
+                    </li>
+                    <li class="banner-momq">
+                        <a href="#"><img src="img/banner2.svg" alt="맘큐. 믿고 주문하는 유한킴벌리 직영 쇼핑앱 맘큐"></a>
+                    </li>
+                    <li class="banner-dal">
+                        <a href="#"><img src="img/banner3.svg" alt="달다방. 건강한 삶을 위한 선택, 여성 건강관리 플랫폼 달다방"></a>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="section-03">
+                <div class="inner">
+                    <div class="title_wrap" data-aos="fade-up">
+                        <h2><strong>유한킴벌리의 뉴스</strong>를<br> 한눈에 확인하세요</h2>
+                        <a href="#" class="more">전체보기</a>
+                    </div>
+                    <ul class="news_list">
+                        <li>
+                            <article class="news_item" data-aos="fade-up">
+                                <div class="image_box"><img src="img/20261102075221770245439.png" alt="삼성전자와 유한킴벌리 관계자가 업무협약서를 들고 있는 모습"></div>
+                                <div class="text_wrap">
+                                    <h3>삼성전자와 핸드타월 자원순환 업무협약 체결</h3>
+                                    <div class="news_text">
+                                        <ul>
+                                            <li>- 삼성전자 평택 사업장, 바이사이클 캠페인 참여</li>
+                                            <li>- 사업장 내 사용 후 핸드타월 재활용 통해 자원순환 체계 구축</li>
+                                            <li>- 연간 약 50톤 규모 온실가스 배출 저감 효과 기대</li>
+                                        </ul>
+                                        <p>유한킴벌리(대표이사 사장 이제훈)는 삼성전자와 핸드타월 자원순환 체계 구축을 위한 업무협약(MOU)을 21일 체결했다고 밝혔다.</p>
+                                        <p>삼성전자 평택 사업장에서 열린 이번 협약식에는 김종구 유한킴벌리 B2B사업부문장을 비롯한 양사 관계자들이 참석해 사업장 내 자원순환 확대 방안과 지속가능한 순환경제 구축을 위한 협력 방향을 논의했다.</p>
+                                    </div>
+                                    <a href="#" class="more_link">자세히 보기</a>
+                                </div>
+                            </article>
+                        </li>
+                        <li>
+                            <article class="news_item" data-aos="fade-up">
+                                <div class="image_box"><img src="img/a1_20261105005252804176941.png" alt="디펜드 스타일 러닝클래스 참가자 단체 사진"></div>
+                                <div class="text_wrap">
+                                    <h3>‘디펜드 스타일 러닝클래스’ 개최</h3>
+                                    <a href="#" class="more_link">자세히 보기</a>
+                                </div>
+                            </article>
+                        </li>
+                        <li>
+                            <article class="news_item" data-aos="fade-up">
+                                <div class="image_box"><img src="img/a1_20261106003814731794486.png" alt="그린핑거 마이베이비 탑투토워시 제품을 든 손"></div>
+                                <div class="text_wrap">
+                                    <h3>‘그린핑거 마이베이비 탑투토워시’ 출시</h3>
+                                    <a href="#" class="more_link">자세히 보기</a>
+                                </div>
+                            </article>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section-04">
+                <div class="inner">
+                    <h2 data-aos="fade-up">유한킴벌리는<br> <strong>지속가능한미래</strong>를 위해 노력합니다</h2>
+                    <div class="sustain_wrap" data-aos="fade-up">
+                        <ul class="sustain_list">
+                            <li class="active" data-img="img/sec04_01.png">
+                                <a href="#">
+                                    <strong>목표와 전략</strong>
+                                    <p>지구환경과 사람의 지속가능성에 대해 고민하고,<br> 이를 전략과 목표, 이니셔티브에 반영하여 실천합니다.</p>
+                                </a>
+                            </li>
+                            <li data-img="img/sec04_2.png">
+                                <a href="#">
+                                    <strong>환경</strong>
+                                    <p>기후위기 대응을 위한<br> 전 지구적 노력에 동참합니다.</p>
+                                </a>
+                            </li>
+                            <li data-img="img/sec04_3.png">
+                                <a href="#">
+                                    <strong>사회</strong>
+                                    <p>사회와 함께하는<br> 가치있는 성장을 추구합니다.</p>
+                                </a>
+                            </li>
+                            <li data-img="img/sec04_4.png">
+                                <a href="#">
+                                    <strong>사회공헌활동</strong>
+                                    <p>숲을 매개로, 사회 문제 해결을 위해<br> 지역사회와 함께 합니다.</p>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="image_box">
+                            <img src="img/sec04_01.png" alt="">
+                            <p class="caption" aria-hidden="true">지구환경과 사람의 지속가능성에 대해 고민하고, 이를 전략과 목표, 이니셔티브에 반영하여 실천합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <ul class="sns">
+                <li><a href="#"><img src="img/Instagram.png" alt="인스타그램"></a></li>
+                <li><a href="#"><img src="img/Facebook.png" alt="페이스북"></a></li>
+                <li><a href="#"><img src="img/naverblog.png" alt="네이버 블로그"></a></li>
+                <li><a href="#"><img src="img/youtube.png" alt="유튜브"></a></li>
+            </ul>
+            <div class="inner">
+                <div class="footer_top">
+                    <a href="#" class="footer_logo"><img src="img/logo_w.svg" alt="유한킴벌리"></a>
+                    <ul class="footer_menu">
+                        <li><a href="#">찾아오시는 길</a></li>
+                        <li><a href="#">개인정보 처리 방침</a></li>
+                        <li><a href="#">글로벌 개인정보보호 정책</a></li>
+                        <li><a href="#">프라이버시 가치</a></li>
+                    </ul>
+                </div>
+                <address class="info">
+                    <ul>
+                        <li>대표자 : 이제훈</li>
+                        <li>주소 : 서울시 송파구 올림픽로 300 롯데월드타워 29층 (우)05551</li>
+                        <li>사업자번호 : 120-81-11436</li>
+                        <li><a href="#">회사대표 이메일 &gt;</a></li>
+                        <li>제품관련 문의 : <a href="tel:080-022-7007">080-022-7007</a></li>
+                        <li>회사관련 문의 : <a href="tel:1566-2074">1566-2074</a></li>
+                        <li>회사홈페이지 ‘<a href="#" class="underline">고객만족</a>’ 메뉴</li>
+                    </ul>
+                </address>
+                <p class="copy">유한킴벌리 회사홈페이지, 상품페이지의 이미지, 로고, 배너 등 제작 콘텐츠는 유한킴벌리 또는 그 관계사의 고유한 지식재산권에 해당하며, 이를 무단 도용시 민형사상의 책임을 물을 수 있습니다.<br> ※ 본 웹사이트는 『유한킴벌리 푸른숲체』를 적용하였습니다.</p>
+            </div>
+            <div class="close_banner">
+                <a href="#"><img src="img/closebanner.png" alt="유한킴벌리 푸른숲체 폰트나눔"></a>
+                <button type="button" class="close_btn" aria-label="배너 닫기"><img src="img/evt-close.png" alt=""></button>
+            </div>
+            <button type="button" class="top_btn" aria-label="맨 위로 이동">
+                <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V6M8 18L20 6l12 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+        </footer>
+    </div>
+</body>
+
+</html>
