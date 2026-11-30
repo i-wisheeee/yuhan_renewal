@@ -296,7 +296,7 @@ button {
                     position: absolute;
                     top: calc(100% + 1.2rem);
                     left: 50%;
-                    width: 19.7rem;
+                    width: 16rem;
                     max-width: none;
                     transform: translateX(-50%);
                     opacity: 0;
@@ -319,30 +319,30 @@ button {
 
 @media (max-width: 1279px) {
     .header {
-        height: 9.6rem;
+        height: 10.6rem;
 
         &.active {
-            top: -9.6rem;
+            top: -10.6rem;
         }
 
         .inner {
-            width: calc(100% - 7.2rem);
+            width: calc(100% - 8rem);
 
             .logo {
-                flex: 0 0 11.2rem;
+                flex: 0 0 12rem;
             }
 
             .gnb {
-                margin-left: 4rem;
+                margin-left: 5.8rem;
 
                 >ul {
-                    gap: 1.8rem;
+                    gap: 2.1rem;
                 }
 
                 .depth-01 {
                     >a {
-                        font-size: 1.5rem;
-                        line-height: 9.6rem;
+                        font-size: 1.75rem;
+                        line-height: 10.6rem;
                         white-space: nowrap;
                     }
 
@@ -414,15 +414,15 @@ button {
                 padding-left: 1.6rem;
 
                 li:first-child img {
-                    width: 6.4rem;
+                    width: 7.3rem;
                 }
 
                 li:last-child img {
-                    width: 6rem;
+                    width: 7.5rem;
                 }
 
                 .mall .tooltip {
-                    width: 12rem;
+                    width: 10rem;
                 }
             }
         }
@@ -536,7 +536,7 @@ button {
         position: relative;
         width: 120rem;
         margin: 0 auto;
-        padding: 20rem 0 0 6.2rem;
+        padding: 20.5rem 0 0 6.2rem;
 
         .text_wrap {
             opacity: 0;
@@ -550,15 +550,14 @@ button {
         }
 
         h2 {
-            margin-top: 2rem;
+            margin-top: 3.8rem;
             font-size: 8rem;
             font-weight: 600;
-            letter-spacing: -0.1rem;
         }
 
         .desc {
-            margin-top: 1.6rem;
-            font-size: 4.8rem;
+            margin-top: 3.3rem;
+            font-size: 5rem;
             color: #333;
         }
     }
@@ -566,30 +565,30 @@ button {
 
 @media (max-width: 1279px) {
     .main_visual {
-        height: 88.4rem;
-        padding-top: 9.6rem;
+        height: 96.8rem;
+        padding-top: 10.6rem;
 
         picture img {
-            top: 9.6rem;
-            height: calc(100% - 9.6rem);
+            top: 10.6rem;
+            height: calc(100% - 10.6rem);
         }
 
         .inner {
             width: 100%;
-            padding: 11rem 3.6rem 0;
+            padding: 12.5rem 4rem 0;
 
             .sub_title {
-                font-size: 2.2rem;
+                font-size: 2.3rem;
             }
 
             h2 {
-                margin-top: 1.6rem;
-                font-size: 4rem;
+                margin-top: 3.4rem;
+                font-size: 4.1rem;
             }
 
             .desc {
-                margin-top: 1rem;
-                font-size: 3rem;
+                margin-top: 2.6rem;
+                font-size: 3.3rem;
             }
         }
     }
@@ -646,7 +645,7 @@ button {
         .goal_list {
             display: flex;
             gap: 3rem;
-            margin-top: 5.4rem;
+            margin-top: 4.4rem;
 
             li {
                 position: relative;
@@ -766,22 +765,22 @@ button {
             width: calc(100% - 1.6rem);
 
             h2 {
-                font-size: 3.2rem;
+                font-size: 3.5rem;
                 line-height: 1.5;
             }
 
             .goal_list {
-                gap: 1.2rem;
+                gap: 1.6rem;
                 margin-top: 6rem;
 
                 li {
-                    height: 42.4rem;
+                    height: 46.6rem;
                     background-size: calc(100vw - 1.6rem) auto;
 
                     .goal_title {
-                        top: 6rem;
+                        top: 8.7rem;
                         flex-direction: column;
-                        gap: 1.6rem;
+                        gap: 3rem;
 
                         strong {
                             font-size: 3.2rem;
@@ -789,25 +788,25 @@ button {
 
                         .num {
                             display: block;
-                            font-size: 3.2rem;
+                            font-size: 3.6rem;
 
                             &::before {
                                 display: block;
                                 width: 16rem;
                                 height: 0.1rem;
-                                margin: 0 auto 1.6rem;
+                                margin: 0 auto 2.8rem;
                             }
 
                             small {
                                 margin: 0;
-                                font-size: 1.6rem;
+                                font-size: 1.8rem;
                             }
                         }
                     }
 
                     .desc {
-                        bottom: 6rem;
-                        font-size: 1.6rem;
+                        bottom: 8.5rem;
+                        font-size: 1.7rem;
                     }
                 }
             }
@@ -932,7 +931,7 @@ button {
 
         .banner_list {
             flex-wrap: wrap;
-            gap: 1.8rem 2rem;
+            gap: 2.1rem 2rem;
             width: calc(100% - 3rem);
             margin-top: 6.4rem;
 
@@ -940,7 +939,7 @@ button {
                 flex: 1 1 calc(50% - 1rem);
 
                 &.banner-live {
-                    flex: 0 0 74%;
+                    flex: 0 0 62rem;
                     margin: 0 auto;
                 }
             }
@@ -1444,20 +1443,20 @@ button {
 
 @media (max-width: 1279px) {
     .section-03 {
-        padding-top: 18rem;
+        padding-top: 20rem;
 
         .inner {
-            width: calc(100% - 7.2rem);
+            width: calc(100% - 8rem);
 
             .title_wrap {
                 h2 {
-                    font-size: 3.2rem;
+                    font-size: 3.5rem;
                     line-height: 1.5;
                 }
 
                 .more {
                     right: 0;
-                    font-size: 1.6rem;
+                    font-size: 1.8rem;
                 }
             }
 
@@ -1465,30 +1464,31 @@ button {
                 margin-top: 6rem;
 
                 .news_item {
-                    gap: 1.8rem;
+                    gap: 2rem;
 
                     .image_box {
-                        flex: 0 0 48%;
-                        height: 46rem;
+                        flex: 0 0 33.5rem;
+                        height: 53.3rem;
                     }
 
                     .text_wrap {
                         h3 {
-                            font-size: 2rem;
-                            line-height: 1.6;
+                            font-size: 2.1rem;
+                            line-height: 1.85;
                         }
 
                         .news_text {
-                            margin-top: 2.4rem;
-                            font-size: 1.4rem;
+                            margin-top: 3.2rem;
+                            font-size: 1.5rem;
+                            line-height: 1.8;
 
                             p {
-                                margin-top: 2rem;
+                                margin-top: 3.2rem;
                             }
                         }
 
                         .more_link {
-                            font-size: 1.4rem;
+                            font-size: 1.6rem;
                         }
                     }
                 }
@@ -1576,7 +1576,7 @@ button {
         .sustain_wrap {
             display: flex;
             gap: 2.2rem;
-            margin-top: 6rem;
+            margin-top: 4.1rem;
 
             .sustain_list {
                 flex: 0 0 66.4rem;
@@ -1654,25 +1654,26 @@ button {
 
 @media (max-width: 1279px) {
     .section-04 {
-        padding-top: 14rem;
+        padding-top: 19.9rem;
 
         .inner {
-            width: calc(100% - 7.2rem);
+            width: calc(100% - 8rem);
 
             h2 {
-                font-size: 3.2rem;
+                font-size: 3.5rem;
                 line-height: 1.5;
             }
 
             .sustain_wrap {
-                gap: 2.8rem;
+                gap: 3.1rem;
+                margin-top: 7.4rem;
 
                 .sustain_list {
-                    flex: 0 0 48%;
+                    flex: 0 0 32.9rem;
 
                     li {
                         a {
-                            height: 11rem;
+                            height: 12.2rem;
                             padding: 0 6rem 0 3.2rem;
                             background: #F2F2F2;
                             border-color: #e5e5e5;
@@ -1685,7 +1686,7 @@ button {
 
                             strong {
                                 flex: 1;
-                                font-size: 2.8rem;
+                                font-size: 3.3rem;
                             }
 
                             p {
@@ -1718,10 +1719,10 @@ button {
                         position: absolute;
                         left: 2rem;
                         right: 2rem;
-                        bottom: 2.8rem;
-                        font-size: 1.6rem;
+                        bottom: 8rem;
+                        font-size: 1.8rem;
                         font-weight: 600;
-                        line-height: 1.6;
+                        line-height: 1.5;
                         color: #fff;
                         z-index: 1;
                     }
@@ -1913,73 +1914,75 @@ button {
 
 @media (max-width: 1279px) {
     .footer {
-        padding-top: 14rem;
+        padding-top: 20rem;
 
         .sns {
-            gap: 10.4rem;
+            gap: 11.7rem;
         }
 
         .inner {
-            margin-top: 14rem;
-            padding: 9.6rem 0 8rem;
+            margin-top: 16.2rem;
+            padding: 11.1rem 0 10.5rem;
             border-radius: 50% 50% 0 0 / 9rem 9rem 0 0;
 
             .footer_top {
                 justify-content: flex-start;
                 gap: 1.6rem;
-                padding: 0 3.6rem;
+                padding: 0 4rem;
 
                 .footer_logo img {
-                    width: 9rem;
+                    width: 10.3rem;
                 }
 
                 .footer_menu {
                     gap: 1.6rem;
-                    font-size: 1.5rem;
+                    font-size: 1.75rem;
+                    white-space: nowrap;
                 }
             }
 
             .info {
-                width: calc(100% - 7.2rem);
-                margin-top: 3.6rem;
+                width: calc(100% - 8rem);
+                margin-top: 4.2rem;
 
                 ul {
-                    font-size: 1.5rem;
+                    row-gap: 1.7rem;
+                    font-size: 1.8rem;
                 }
             }
 
             .copy {
-                width: calc(100% - 7.2rem);
-                font-size: 1.3rem;
+                width: calc(100% - 8rem);
+                font-size: 1.5rem;
             }
         }
 
         .close_banner {
-            right: 0.4rem;
-            bottom: 11.2rem;
+            right: 1.3rem;
+            bottom: 12.2rem;
             width: 12rem;
         }
 
         .top_btn {
-            right: 3.6rem;
-            width: 5.6rem;
-            height: 5.6rem;
-            padding: 1.2rem;
+            right: 4rem;
+            width: 6.6rem;
+            height: 6.6rem;
+            padding: 1.4rem;
         }
     }
 }
 
 @media (max-width: 767px) {
     .footer {
-        padding-top: 18rem;
+        padding-top: 20.5rem;
 
         .sns {
             gap: 5rem;
         }
 
         .inner {
-            margin-top: 14rem;
-            padding: 6rem 2rem 6rem;
+            margin-top: 15rem;
+            padding: 5.2rem 2rem 10rem;
             border-radius: 50% 50% 0 0 / 6rem 6rem 0 0;
 
             .footer_top {
@@ -2001,11 +2004,6 @@ button {
                     gap: 0.8rem 1.6rem;
                     font-size: 1.5rem;
                     line-height: 1.5;
-                    font-weight: 400;
-
-                    li:first-child {
-                        font-weight: 700;
-                    }
                 }
             }
 
@@ -2015,8 +2013,8 @@ button {
 
                 ul {
                     flex-direction: column;
-                    row-gap: 0.8rem;
-                    font-size: 1.4rem;
+                    row-gap: 0.9rem;
+                    font-size: 1.6rem;
                     line-height: 1.5;
 
                     li {
@@ -2031,8 +2029,8 @@ button {
 
             .copy {
                 width: 100%;
-                margin-top: 3.2rem;
-                font-size: 1.2rem;
+                margin-top: 4.2rem;
+                font-size: 1.3rem;
                 line-height: 1.6;
             }
         }
