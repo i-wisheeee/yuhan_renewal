@@ -289,7 +289,8 @@ button {
                 width: 9.2rem;
             }
 
-            .mall {
+            .mall,
+            .gangsan {
                 position: relative;
 
                 .tooltip {
@@ -421,7 +422,8 @@ button {
                     width: 7.5rem;
                 }
 
-                .mall .tooltip {
+                .mall .tooltip,
+                .gangsan .tooltip {
                     width: 10rem;
                 }
             }
