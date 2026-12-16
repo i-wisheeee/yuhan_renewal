@@ -85,7 +85,7 @@ button {
 }
 .header .inner {
   width: 100%;
-  max-width: none;
+  max-width: 144rem;
   height: 100%;
   margin: 0 auto;
   padding: 0 4rem;
