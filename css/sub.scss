@@ -56,11 +56,9 @@ html {
 }
 
 #wrap {
-    margin: 0 auto;
     position: relative;
     overflow: hidden;
     background: #F1F2EC;
-    max-width: 192rem;
 
 }
 
@@ -1042,7 +1040,7 @@ html {
         }
     }
 
-    width: 100vw;
+    width: 100%;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
