@@ -79,9 +79,11 @@ html {
     }
 
     .inner {
-        width: 120rem;
+        width: 100%;
+        max-width: 144rem;
         height: 100%;
         margin: 0 auto;
+        padding: 0 4rem;
         display: flex;
         align-items: center;
 
@@ -98,7 +100,7 @@ html {
 
             >ul {
                 display: flex;
-                gap: 5rem;
+                gap: 6rem;
             }
 
             .depth-01 {
@@ -269,7 +271,7 @@ html {
             }
 
             li:last-child img {
-                width: 9.2rem;
+                width: 11rem;
             }
 
             .mall,
@@ -311,6 +313,8 @@ html {
 
         .inner {
             width: calc(100% - 8rem);
+            max-width: none;
+            padding: 0;
 
             .logo {
                 flex: 0 0 12rem;
