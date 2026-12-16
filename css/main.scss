@@ -28,6 +28,14 @@ html {
     font-size: 62.5%;
 }
 
+@media (min-width: 1920px) {
+
+    body,
+    html {
+        font-size: calc(100vw / 192);
+    }
+}
+
 @media (max-width: 1439px) {
 
     body,
