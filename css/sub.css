@@ -42,11 +42,9 @@ html {
   }
 }
 #wrap {
-  margin: 0 auto;
   position: relative;
   overflow: hidden;
   background: #F1F2EC;
-  max-width: 192rem;
 }
 
 .header {
@@ -63,9 +61,11 @@ html {
   top: -12rem;
 }
 .header .inner {
-  width: 120rem;
+  width: 100%;
+  max-width: 144rem;
   height: 100%;
   margin: 0 auto;
+  padding: 0 4rem;
   display: flex;
   align-items: center;
 }
@@ -80,7 +80,7 @@ html {
 }
 .header .inner .gnb > ul {
   display: flex;
-  gap: 5rem;
+  gap: 6rem;
 }
 .header .inner .gnb .depth-01 > a {
   display: block;
@@ -220,7 +220,7 @@ html {
   width: 11.8rem;
 }
 .header .inner .util li:last-child img {
-  width: 9.2rem;
+  width: 11rem;
 }
 .header .inner .util .mall,
 .header .inner .util .gangsan {
@@ -256,6 +256,8 @@ html {
   }
   .header .inner {
     width: calc(100% - 8rem);
+    max-width: none;
+    padding: 0;
   }
   .header .inner .logo {
     flex: 0 0 12rem;
@@ -328,7 +330,7 @@ html {
     width: 7.5rem;
   }
   .header .inner .util .mall .tooltip,
-.header .inner .util .gangsan .tooltip {
+  .header .inner .util .gangsan .tooltip {
     width: 10rem;
   }
 }
@@ -797,7 +799,7 @@ html {
   padding: 2rem;
 }
 .section-03 {
-  width: 100vw;
+  width: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;

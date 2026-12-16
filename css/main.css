@@ -1,4 +1,3 @@
-@charset "utf-8";
 @import url("reset.css");
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
 @font-face {
@@ -85,9 +84,11 @@ button {
   top: -12rem;
 }
 .header .inner {
-  width: 120rem;
+  width: 100%;
+  max-width: 144rem;
   height: 100%;
   margin: 0 auto;
+  padding: 0 4rem;
   display: flex;
   align-items: center;
 }
@@ -102,7 +103,7 @@ button {
 }
 .header .inner .gnb > ul {
   display: flex;
-  gap: 5rem;
+  gap: 6rem;
 }
 .header .inner .gnb .depth-01 > a {
   display: block;
@@ -242,7 +243,7 @@ button {
   width: 11.8rem;
 }
 .header .inner .util li:last-child img {
-  width: 9.2rem;
+  width: 11rem;
 }
 .header .inner .util .mall,
 .header .inner .util .gangsan {
@@ -278,6 +279,8 @@ button {
   }
   .header .inner {
     width: calc(100% - 8rem);
+    max-width: none;
+    padding: 0;
   }
   .header .inner .logo {
     flex: 0 0 12rem;
@@ -350,7 +353,7 @@ button {
     width: 7.5rem;
   }
   .header .inner .util .mall .tooltip,
-.header .inner .util .gangsan .tooltip {
+  .header .inner .util .gangsan .tooltip {
     width: 10rem;
   }
 }
